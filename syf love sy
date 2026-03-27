@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小颖，我喜欢你 ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    color:white;
+    text-align:center;
+    font-family:-apple-system;
+}
+
+#text{
+    margin-top:80px;
+    font-size:24px;
+    padding:20px;
+}
+
+.container{
+    position:fixed;
+    bottom:20%;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    margin:15px;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#555;
+    color:white;
+    position:fixed;
+}
+
+/* 特效 */
+.heart,.star{
+    position:fixed;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    0%{transform:translateY(-10vh);}
+    100%{transform:translateY(110vh);}
+}
+
+.firework{
+    position:fixed;
+    width:6px;height:6px;
+    background:red;
+    border-radius:50%;
+    animation:boom 1s forwards;
+}
+@keyframes boom{
+    to{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<div class="container">
+    <button id="yes">可以 ❤️</button>
+    <button id="no">不要 🙈</button>
+</div>
+
+<script>
+
+// 文案
+let lines=[
+"小颖，其实我纠结了很久...",
+"每次看到你，我都会偷偷开心",
+"你可能不知道",
+"但我真的越来越喜欢你了 ❤️",
+"所以我还是决定说出来...",
+"可以做我对象吗？🥺"
+];
+
+let i=0,j=0;
+let textDiv=document.getElementById("text");
+
+function typing(){
+    if(i<lines.length){
+        if(j<lines[i].length){
+            textDiv.innerHTML+=lines[i][j];
+            j++;
+            setTimeout(typing,70);
+        }else{
+            textDiv.innerHTML+="<br>";
+            i++;j=0;
+            setTimeout(typing,400);
+        }
+    }
+}
+typing();
+
+let yes=document.getElementById("yes");
+let no=document.getElementById("no");
+
+let clickCount=0;
+
+// 不要按钮（封神逻辑）
+no.onclick=function(){
+
+    clickCount++;
+
+    // 第3次开始直接消失
+    if(clickCount>=3){
+        no.style.display="none";
+    }else{
+        let x=Math.random()*(window.innerWidth-100);
+        let y=Math.random()*(window.innerHeight-60);
+        no.style.left=x+"px";
+        no.style.top=y+"px";
+    }
+
+    yes.style.transform="scale("+(1+clickCount*0.3)+")";
+
+    let texts=[
+        "小颖别点这个🥺",
+        "这个不可以选😭",
+        "你只能选上面那个❤️"
+    ];
+    textDiv.innerHTML=texts[Math.floor(Math.random()*texts.length)];
+};
+
+// 成功
+yes.onclick=function(){
+    document.body.innerHTML="<h1 style='margin-top:40%'>❤️ 小颖，我真的很喜欢你 ❤️</h1>";
+    effect();
+};
+
+// 特效
+function effect(){
+
+    // 爱心雨
+    setInterval(()=>{
+        let el=document.createElement("div");
+        el.className=Math.random()>0.5?"heart":"star";
+        el.innerHTML=Math.random()>0.5?"❤️":"⭐";
+
+        el.style.left=Math.random()*100+"vw";
+        el.style.fontSize=(Math.random()*20+14)+"px";
+        el.style.animationDuration=(Math.random()*3+2)+"s";
+
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),5000);
+    },100);
+
+    // 烟花
+    setInterval(()=>{
+        let x=Math.random()*window.innerWidth;
+        let y=Math.random()*window.innerHeight/2;
+
+        for(let i=0;i<30;i++){
+            let f=document.createElement("div");
+            f.className="firework";
+
+            let angle=Math.random()*2*Math.PI;
+            let r=Math.random()*150;
+
+            f.style.left=x+"px";
+            f.style.top=y+"px";
+
+            f.style.setProperty("--x",Math.cos(angle)*r+"px");
+            f.style.setProperty("--y",Math.sin(angle)*r+"px");
+
+            document.body.appendChild(f);
+            setTimeout(()=>f.remove(),1000);
+        }
+    },600);
+}
+
+</script>
+</body>
+</html>
